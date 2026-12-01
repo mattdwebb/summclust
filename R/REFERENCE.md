@@ -34,10 +34,15 @@ table=FALSE, addmeans=FALSE, regtable=FALSE, mixed=FALSE)`
 - `sample`: optional logical vector in original row order. Missing sample values
   are excluded, as are missing selected variables and empty string identifiers.
   Infinite numeric values are excluded because Stata has no finite-data infinity.
-- `gstar` requests effective-cluster measures. `rho` in `[0.00001,1]` enables them
+- With one-way clustering, `gstar` requests G*(0) and, when defined, G*(1).
+  `rho` in `[0.00001,1]` enables them
   too. Cluster/subcluster fixed effects make G*(1) and G*(rho) unavailable. The
   source internally uses rho=.1234567 when omitted, and returns that calculation
   when `gstar=TRUE` and it is defined; the port retains this source behavior.
+  With two-way clustering, G*(0) is always returned for each dimension in
+  `gstarzero_g`, `gstarzero_h`, and `gstarzero_intersection`. It is also the
+  `Gstar0` column of `dimsummary`, whose rows are G, H, and I.
+  `gstar=TRUE` additionally returns G*(1) when defined for that dimension.
 - `jackknife`: additionally return one-way centered CV3J. Two-way CV3J raises an
   error, as in the authoritative package.
 - `mixed`: a single nonmissing logical value, off by default. With two clustering

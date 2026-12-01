@@ -478,6 +478,8 @@ def summclust(data: Mapping, outcome: str, focal: str, controls: Sequence[str],
     sample : optional boolean mask over incoming rows
         Intersected with complete cases of every model/identifier column.
     gstar, rho : optional effective-cluster diagnostics; rho in [0.00001, 1]
+        Two-way G*(0) is always returned in gstarzero_g/h/intersection and
+        column 6 of dimsummary. gstar additionally requests G*(1) when defined.
         Omitted rho uses Stata's legacy .1234567 when gstar is requested.
     jackknife : include centered CV3J (one-way only)
     rankcheck : compute true deleted-design rank-loss flags

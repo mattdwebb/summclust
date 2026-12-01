@@ -18,8 +18,8 @@ foreach($scenario in $scenarios) {
         $texts+=,$body
         Require ($body.Contains('Regression Output')) "Missing inference title: $file"
         Require ($body.Contains('    s.e. |      Coeff   Sd. Err.   t-stat  P value    CI-lower    CI-upper')) "Historical inference headings/alignment changed: $file"
-        Require ($body.Contains('Coefficients of Variation, G, and G*')) "Missing summary title: $file"
-        Require ($body -match 'dimension\s+\|\s+Ng\s+Leverage\s+Partial L\.\s+beta no g\s+G\s+Gstar') "Missing summary headings: $file"
+        Require ($body.Contains('Coefficients of Variation, G, and G*(0)')) "Missing summary title: $file"
+        Require ($body -match 'dimension\s+\|\s+Ng\s+Leverage\s+Partial L\.\s+beta no g\s+G\s+G\*\(0\)') "Missing summary headings: $file"
         Require ($body -notmatch 'Dimension-specific diagnostics|(?m)^\s+CV[13] max\s+\||> stic') "Old presentation/wrapping returned: $file"
         Require ($body -notmatch '(?m)^> ') "Stata hard-wrapped the output in $file"
         $width=80
@@ -72,7 +72,7 @@ foreach($scenario in $scenarios) {
         if($scenario -eq 'mixed_swapped') { Require ($focalSource.selected -eq 'G') 'Swapped G-winner fixture changed' }
         if($scenario -in @('twoway','mixed_twoway')) { Require ($focalSource.selected -eq 'two-way') "Conventional-winner fixture changed: $scenario" }
         if($scenario -eq 'mixed_tied') { Require ([int]$focalSource.ties -eq 7) 'Mixed three-component tie fixture changed' }
-        $summary=[regex]::Match($body,'(?s)Coefficients of Variation, G, and G\*(.*?)Inference:').Groups[1].Value
+        $summary=[regex]::Match($body,'(?s)Coefficients of Variation, G, and G\*\(0\)(.*?)Inference:').Groups[1].Value
         $numericRows=[regex]::Matches($summary,'(?m)^.*\|\s+(?:\d+\.\d{4}|\.)\s+(?:\d+\.\d{4}|\.)\s+(?:\d+\.\d{4}|\.)\s+(?:\d+\.\d{4}|\.)\s+\d+\s+(?:\d+\.\d{2}|\.)\s*$')
         Require ($numericRows.Count -eq 3) "Diagnostic precision/integer counts changed in $file"
         Require ($summary -match '(?m)^\s*intersect\s+\|') "Missing intersection row: $file"

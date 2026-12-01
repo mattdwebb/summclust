@@ -154,10 +154,10 @@ be largest in both comparisons. The conventional focal variances and standard
 errors are printed separately below the diagnostic summary.{p_end}
 
 {pstd}
-{it:Coefficients of Variation, G, and G*} identifies the actual cluster variables
+{it:Coefficients of Variation, G, and G*(0)} identifies the actual cluster variables
 and {cmd:intersect}. Its first four columns ({it:Ng}, {it:Leverage},
 {it:Partial L.}, {it:beta no g}) are coefficients of variation displayed to four
-decimals. G is an integer and Gstar is G*(0), displayed to two decimals.
+decimals. G is an integer and the G*(0) column is displayed to two decimals.
 The tables are designed for line widths of at least 80. Long cluster names
 appear on a separate line when needed.{p_end}
 

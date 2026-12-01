@@ -113,6 +113,12 @@ uses one-way clustering so each absorbed firm lies within a cluster. When also
 clustering by year, firms observed in several years need `fevar="firm"`
 instead of `absorb="firm"`.
 
+With one-way clustering, `gstar=True` requests G*(0) and, when defined,
+G*(1). With two-way clustering, G*(0) is always returned for each dimension
+in `gstarzero_g`, `gstarzero_h`, and `gstarzero_intersection`. It is also
+the sixth column of `dimsummary`, whose rows are G, H, and I. `gstar=True`
+additionally returns G*(1) when defined for that dimension.
+
 The returned dictionary includes:
 
 - `b`, `coefficient_names`, `N`, `k`, `rank`, `coeffnum`, `df_r`, `sample_mask`;
