@@ -1485,7 +1485,7 @@ program define _summclust_twoway, rclass
 	matrix rownames `inference' = CV1max CV3max
 	if `domixed' matrix rownames `inference' = CV1max CV31max
 	matrix `showsum' = `dsum'
-	matrix colnames `showsum' = Ng Leverage "Partial L." "beta no g" G Gstar
+	matrix colnames `showsum' = Ng Leverage "Partial L." "beta no g" G "G*(0)"
 	matrix rownames `showsum' = `clusterg' `clusterh' intersect
 
 	display as text _newline _newline "SUMMCLUST"
@@ -1530,12 +1530,15 @@ program define _summclust_twoway, rclass
 	   get their own complete label line, followed by an aligned numeric row. */
 	local labelwidth = max(10,strlen("`clusterg'"),strlen("`clusterh'"))
 	if `labelwidth'+66 <= c(linesize) {
-		matlist `showsum', title(Coefficients of Variation, G, and G*) rowtitle(dimension) ///
-			cspec(& %-4s w`labelwidth' | %7.4f w8 & %7.4f w9 & %7.4f w10 & %7.4f w10 & %6.0f w7 & %8.2f w9 &) rspec("&|&&|")
+		/* Print the header literally: matlist parses G*(0) as function notation. */
+		display as text _newline "Coefficients of Variation, G, and G*(0)" _newline
+		display as text %`labelwidth's "dimension" " {c |}       Ng   Leverage  Partial L.   beta no g        G      G*(0)"
+		matlist `showsum', names(rows) noblank ///
+			cspec(& %-4s w`labelwidth' | %7.4f w8 & %7.4f w9 & %7.4f w10 & %7.4f w10 & %6.0f w7 & %8.2f w9 &) rspec("|&&|")
 	}
 	else {
-		display as text _newline "Coefficients of Variation, G, and G*" _newline
-		display as text " dimension |       Ng   Leverage  Partial L.   beta no g        G      Gstar"
+		display as text _newline "Coefficients of Variation, G, and G*(0)" _newline
+		display as text " dimension |       Ng   Leverage  Partial L.   beta no g        G      G*(0)"
 		display as text "{hline 11}{c +}{hline 64}"
 		forvalues row=1/3 {
 			local label : word `row' of `clusterg' `clusterh' intersect

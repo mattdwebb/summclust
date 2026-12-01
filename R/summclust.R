@@ -265,6 +265,8 @@
 #' data is a data.frame or named list; outcome/focal/controls/cluster/fevar and
 #' absorb name columns. sample is a logical mask of original data rows.
 #' Fixed-effect identifiers may be numeric, character, or factor columns.
+#' Two-way G*(0) is always returned in gstarzero_g/h/intersection and the
+#' Gstar0 column of dimsummary. gstar requests G*(1) when defined.
 #' For the full contract, read R/README.md.
 summclust <- function(data, outcome, focal, controls, cluster, fevar = NULL,
                       absorb = NULL, sample = NULL, gstar = FALSE, rho = NULL,
